@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodShare — Donate Food, Save Lives</title>
+  <meta name="description" content="FoodShare connects food donors with NGOs, shelters, and people in need. Join our mission to eliminate hunger and reduce food waste in India." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>"/>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">Food<span>Share</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">Food<span>Share</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="available.html">Available Food</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="btn-donate">🍽 Donate Food</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-inner container">
+    <div class="hero-content">
+      <div class="hero-badge">🌍 Fighting Hunger Together</div>
+      <h1 class="hero-title">
+        <span class="highlight">Donate Food,</span><br>
+        Change Lives &amp;<br>
+        <span class="highlight-orange">End Hunger</span>
+      </h1>
+      <p class="hero-slogan">"Every Meal Shared is a Step Towards a Hunger-Free Community."</p>
+      <div class="hero-actions">
+        <a href="donate.html" class="btn btn-primary">🍽 Donate Food Now</a>
+        <a href="request.html" class="btn btn-outline">📦 Request Food</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="15000" data-suffix="+">0</span>
+          <span class="hero-stat-lbl">Meals Donated</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="7800" data-suffix="+">0</span>
+          <span class="hero-stat-lbl">People Helped</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="120" data-suffix="+">0</span>
+          <span class="hero-stat-lbl">NGOs Connected</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="350" data-suffix="+">0</span>
+          <span class="hero-stat-lbl">Volunteers</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="images/hero.jpg" alt="Food Donation Hero" onerror="this.style.display='none'"/>
+      <div class="hero-img-placeholder" style="width:100%;height:420px;background:linear-gradient(135deg,#E8F5E9,#FFF8E1);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:9rem;">🍱</div>
+      <div class="hero-float-card card-1">
+        <div class="hero-float-icon">🚚</div>
+        <div class="hero-float-text">
+          <strong>Free Pickup</strong>
+          <span>We collect from your door</span>
+        </div>
+      </div>
+      <div class="hero-float-card card-2">
+        <div class="hero-float-icon">✅</div>
+        <div class="hero-float-text">
+          <strong>Verified NGOs</strong>
+          <span>Safe &amp; transparent</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section section-white" id="how-it-works">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">📋 Process</div>
+      <h2 class="section-title">How It <span>Works</span></h2>
+      <p class="section-subtitle">A simple, transparent, and efficient process to connect food donors with those in need.</p>
+    </div>
+    <div class="steps" style="margin-top:48px;">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-icon">🍽</div>
+        <div class="step-title">You Have Extra Food</div>
+        <div class="step-desc">Restaurants, homes, or events with surplus food</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-icon">📦</div>
+        <div class="step-title">Register Donation</div>
+        <div class="step-desc">Fill in our simple donation form online</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-icon">🚚</div>
+        <div class="step-title">Volunteer Collects</div>
+        <div class="step-desc">Our trained volunteers pick up the food</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-icon">🏠</div>
+        <div class="step-title">NGO / Shelter</div>
+        <div class="step-desc">Food is delivered to partner organizations</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div class="step-icon">😊</div>
+        <div class="step-title">People Receive Food</div>
+        <div class="step-desc">Families &amp; individuals get nourishing meals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATISTICS ── -->
+<section class="stats-section" id="statistics">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:40px;">
+      <div class="section-tag" style="background:rgba(255,255,255,0.1);color:#fff;">📊 Our Impact</div>
+      <h2 class="section-title" style="color:#fff;">Numbers That <span style="color:var(--secondary)">Inspire</span></h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-icon">🍛</div>
+        <span class="stat-num" data-target="15000" data-suffix="+">0</span>
+        <div class="stat-label">Meals Donated</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">❤️</div>
+        <span class="stat-num" data-target="7800" data-suffix="+">0</span>
+        <div class="stat-label">People Helped</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">🏠</div>
+        <span class="stat-num" data-target="120" data-suffix="+">0</span>
+        <div class="stat-label">NGOs Connected</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">🚚</div>
+        <span class="stat-num" data-target="350" data-suffix="+">0</span>
+        <div class="stat-label">Active Volunteers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section class="section section-white" id="impact">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">🌱 Impact</div>
+      <h2 class="section-title">Why It <span>Matters</span></h2>
+      <p class="section-subtitle">Every donation creates a ripple effect that benefits communities and the planet.</p>
+    </div>
+    <div class="grid-4" style="margin-top:40px;">
+      <div class="impact-card reveal">
+        <div class="impact-icon">♻️</div>
+        <div class="impact-title">Reduced Food Waste</div>
+        <div class="impact-desc">Divert surplus food from landfills and put it to meaningful use.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🤝</div>
+        <div class="impact-title">Community Support</div>
+        <div class="impact-desc">Strengthen community bonds and improve social welfare for all.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🌍</div>
+        <div class="impact-title">SDG Alignment</div>
+        <div class="impact-desc">Directly supports UN Sustainable Development Goals 2 &amp; 12.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🌿</div>
+        <div class="impact-title">Environmental Benefits</div>
+        <div class="impact-desc">Less food in landfills means lower methane emissions and CO₂.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUCCESS STORIES ── -->
+<section class="section section-alt" id="stories">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">⭐ Success Stories</div>
+      <h2 class="section-title">Real Stories, <span>Real Impact</span></h2>
+      <p class="section-subtitle">Stories from our partners and donors that inspire us every day.</p>
+    </div>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="story-card reveal">
+        <div class="story-icon">🍕</div>
+        <div class="story-content">
+          <h4>Pizza Palace Donated 500 Meals</h4>
+          <p>Pizza Palace restaurant joined FoodShare and donated over 500 meals every month to a local shelter, ensuring no leftover goes to waste.</p>
+        </div>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-icon">🏥</div>
+        <div class="story-content">
+          <h4>Helped 200 Children at Shelter</h4>
+          <p>Thanks to our NGO network, a children's shelter in Vadodara now receives fresh meals daily, eliminating hunger for 200+ kids.</p>
+        </div>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-icon">🎓</div>
+        <div class="story-content">
+          <h4>College Campus Drive</h4>
+          <p>MSU Baroda students ran a campus food drive that collected over 1,200 meals in a single week through FoodShare's platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section section-white" id="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">💬 Testimonials</div>
+      <h2 class="section-title">What People <span>Say</span></h2>
+    </div>
+    <div class="testimonials" style="margin-top:40px;">
+      <div class="testimonial-card reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"This initiative helped our shelter feed over 200 children. The process is seamless and the volunteers are extremely dedicated."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Anita Sharma</div>
+            <div class="testimonial-role">Director, Bal Kalyan NGO</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"As a restaurant owner, we used to discard so much food. FoodShare gave us a purpose for that food. It's a win-win for everyone."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Raj Patel</div>
+            <div class="testimonial-role">Owner, Spice Garden Restaurant</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Volunteering with FoodShare is the most rewarding experience. Seeing smiles on people's faces when they receive food is priceless."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Priya Mehta</div>
+            <div class="testimonial-role">Volunteer, FoodShare Gujarat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUR GOALS ── -->
+<section class="section section-alt" id="goals">
+  <div class="container">
+    <div class="grid-2" style="gap:60px;align-items:center;">
+      <div class="reveal-left">
+        <div class="section-tag">🎯 Our Goals</div>
+        <h2 class="section-title">Progress Towards <span>Our Targets</span></h2>
+        <p class="section-subtitle" style="margin-bottom:32px;">We set ambitious goals and track our progress transparently every quarter.</p>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">🍛 Meals Donated</span>
+            <span class="progress-pct">80%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">🚚 Volunteer Target</span>
+            <span class="progress-pct">70%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="70%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">🏠 NGO Partnerships</span>
+            <span class="progress-pct">90%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">🌍 Cities Covered</span>
+            <span class="progress-pct">60%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="60%"></div></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="card" style="padding:36px;">
+          <h3 style="font-family:var(--font-head);font-size:1.5rem;margin-bottom:20px;color:var(--text);">🌱 Sustainability Impact</h3>
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div style="display:flex;gap:16px;align-items:center;">
+              <div style="width:54px;height:54px;border-radius:12px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🗑️</div>
+              <div><strong>12 Tons</strong><br><span style="font-size:.82rem;color:var(--text-muted)">Food waste diverted from landfills monthly</span></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:center;">
+              <div style="width:54px;height:54px;border-radius:12px;background:#E3F2FD;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">💧</div>
+              <div><strong>8,000 Litres</strong><br><span style="font-size:.82rem;color:var(--text-muted)">Water saved through food redistribution</span></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:center;">
+              <div style="width:54px;height:54px;border-radius:12px;background:#F3E5F5;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🌿</div>
+              <div><strong>5 Tons CO₂</strong><br><span style="font-size:.82rem;color:var(--text-muted)">Carbon emissions prevented every month</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SDG ── -->
+<section class="section section-white" id="sdg">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">🇺🇳 UN SDGs</div>
+      <h2 class="section-title">Aligned with Global <span>Development Goals</span></h2>
+      <p class="section-subtitle">FoodShare actively contributes to the United Nations Sustainable Development Goals.</p>
+    </div>
+    <div class="grid-3" style="margin-top:40px;max-width:800px;margin-left:auto;margin-right:auto;">
+      <div class="sdg-card reveal">
+        <div class="sdg-num">2</div>
+        <div class="sdg-name">Zero Hunger</div>
+        <div class="sdg-desc">Ensuring everyone has access to safe, nutritious, and sufficient food.</div>
+      </div>
+      <div class="sdg-card reveal">
+        <div class="sdg-num" style="background:var(--secondary);">12</div>
+        <div class="sdg-name">Responsible Consumption</div>
+        <div class="sdg-desc">Reducing food waste and promoting sustainable consumption patterns.</div>
+      </div>
+      <div class="sdg-card reveal">
+        <div class="sdg-num" style="background:#1565C0;">17</div>
+        <div class="sdg-name">Partnerships for Goals</div>
+        <div class="sdg-desc">Strengthening partnerships between donors, NGOs, and communities.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOD SAFETY ── -->
+<section class="section section-alt" id="food-safety">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">🛡️ Food Safety</div>
+      <h2 class="section-title">Our Safety <span>Guidelines</span></h2>
+      <p class="section-subtitle">We ensure all donated food meets strict safety and hygiene standards.</p>
+    </div>
+    <div class="grid-2" style="margin-top:40px;gap:20px;">
+      <div class="safety-card reveal">
+        <div class="safety-num">1</div>
+        <div>
+          <div class="safety-title">Donate Fresh Food Only</div>
+          <div class="safety-desc">Only donate food prepared within the last 4 hours and still safe to eat.</div>
+        </div>
+      </div>
+      <div class="safety-card reveal">
+        <div class="safety-num">2</div>
+        <div>
+          <div class="safety-title">Pack Properly</div>
+          <div class="safety-desc">Use clean, sealed containers to prevent contamination during transport.</div>
+        </div>
+      </div>
+      <div class="safety-card reveal">
+        <div class="safety-num">3</div>
+        <div>
+          <div class="safety-title">Label Preparation Time</div>
+          <div class="safety-desc">Clearly mark the date and time the food was prepared on each package.</div>
+        </div>
+      </div>
+      <div class="safety-card reveal">
+        <div class="safety-num">4</div>
+        <div>
+          <div class="safety-title">Avoid Expired Food</div>
+          <div class="safety-desc">Never donate food past its use-by date or with signs of spoilage.</div>
+        </div>
+      </div>
+      <div class="safety-card reveal">
+        <div class="safety-num">5</div>
+        <div>
+          <div class="safety-title">Separate Allergens</div>
+          <div class="safety-desc">Clearly label any common allergens like nuts, dairy, gluten, or eggs.</div>
+        </div>
+      </div>
+      <div class="safety-card reveal">
+        <div class="safety-num">6</div>
+        <div>
+          <div class="safety-title">Temperature Control</div>
+          <div class="safety-desc">Keep hot foods hot (above 60°C) and cold foods cold (below 5°C).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS ── -->
+<section class="section section-white" id="partners">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">🤝 Partners</div>
+      <h2 class="section-title">Our Trusted <span>Partners</span></h2>
+      <p class="section-subtitle">Collaborating with leading NGOs, restaurants, colleges, and corporates.</p>
+    </div>
+    <div class="partners-grid" style="margin-top:40px;">
+      <div class="partner-logo reveal">🏥 Aahar Foundation</div>
+      <div class="partner-logo reveal">🍕 Spice Garden Restaurants</div>
+      <div class="partner-logo reveal">🎓 MSU Baroda</div>
+      <div class="partner-logo reveal">🏢 Infosys CSR</div>
+      <div class="partner-logo reveal">🏠 Bal Kalyan NGO</div>
+      <div class="partner-logo reveal">🍱 Vadodara Meals</div>
+      <div class="partner-logo reveal">💼 Tata Trusts</div>
+      <div class="partner-logo reveal">🌾 Akshaya Patra</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-banner" id="cta">
+  <div class="container reveal">
+    <h2>Together We Can End Hunger 🌾</h2>
+    <p>Join thousands of donors, volunteers, and partners making a real difference every single day.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="donate.html" class="btn btn-white">🍽 Donate Food</a>
+      <a href="volunteer.html" class="btn btn-outline" style="border-color:#fff;color:#fff;">🤝 Become Volunteer</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="section section-white" id="newsletter">
+  <div class="container reveal">
+    <div class="newsletter-wrap">
+      <div class="newsletter-text">
+        <h3>Stay Updated 📧</h3>
+        <p>Subscribe to get news on food drives, impact stories, and volunteer opportunities.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="Enter your email address" required id="newsletter-email"/>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Food<span>Share</span></div>
+      <p class="footer-desc">FoodShare is a community-driven platform connecting food donors with those in need. Together, we fight hunger and reduce food waste.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="Twitter">t</a>
+        <a href="#" class="social-btn" title="Instagram">in</a>
+        <a href="#" class="social-btn" title="LinkedIn">li</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="donate.html">Donate Food</a></li>
+        <li><a href="request.html">Request Food</a></li>
+        <li><a href="available.html">Available Food</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Get Involved</div>
+      <ul class="footer-links">
+        <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links" style="line-height:1.9;">
+        <li>📍 123, Food Street, Vadodara, Gujarat – 390001</li>
+        <li>📞 +91 98765 43210</li>
+        <li>✉️ hello@foodshare.in</li>
+        <li>🕐 Mon–Sat: 9AM – 7PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 FoodShare. All rights reserved. Made with ❤️ for a hunger-free India.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll Top -->
+<button id="scroll-top" aria-label="Scroll to top">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

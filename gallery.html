@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — FoodShare</title>
+  <meta name="description" content="Explore FoodShare's gallery — moments from food drives, volunteer activities, distribution events, and community kitchens." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>"/>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-logo">Food<span>Share</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">Food<span>Share</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="available.html">Available Food</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="btn-donate">🍽 Donate Food</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Gallery</span></div>
+  <h1>📸 Our <span style="color:var(--primary)">Gallery</span></h1>
+  <p>Moments from food drives, volunteer efforts, and community distribution events.</p>
+</div>
+
+<!-- Category Filter -->
+<section class="section section-white" style="padding-bottom:0;">
+  <div class="container" style="text-align:center;margin-bottom:12px;">
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;" class="reveal">
+      <button class="btn btn-primary gallery-filter active" data-filter="all" style="padding:9px 22px;">All Photos</button>
+      <button class="btn btn-outline gallery-filter" data-filter="packing" style="padding:9px 22px;">🥡 Food Packing</button>
+      <button class="btn btn-outline gallery-filter" data-filter="volunteers" style="padding:9px 22px;">🤝 Volunteers</button>
+      <button class="btn btn-outline gallery-filter" data-filter="distribution" style="padding:9px 22px;">🚚 Distribution</button>
+      <button class="btn btn-outline gallery-filter" data-filter="community" style="padding:9px 22px;">🏘 Community</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" style="padding-top:0;">
+  <div class="container">
+    <div class="gallery-grid" id="gallery-grid">
+
+      <div class="gallery-item reveal" data-category="packing">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🥡</div>
+          <div style="font-weight:600;color:var(--primary);">Food Packing Session</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🥡 Volunteers packing cooked meals</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="volunteers">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFF8E1,#FFE0B2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🤝</div>
+          <div style="font-weight:600;color:#E65100;">Volunteer Team</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🤝 Our wonderful volunteer team</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="distribution">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E3F2FD,#BBDEFB);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🚚</div>
+          <div style="font-weight:600;color:#1565C0;">Food Distribution Drive</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🚚 Community food distribution in Vadodara</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="community">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F3E5F5,#E1BEE7);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🏘</div>
+          <div style="font-weight:600;color:#6A1B9A;">Community Kitchen</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🏘 Community kitchen at Bal Kalyan NGO</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="packing">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8F5E9,#A5D6A7);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🍱</div>
+          <div style="font-weight:600;color:var(--primary);">Meal Box Packing</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🍱 Packing meal boxes for shelters</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="volunteers">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFF3E0,#FFCC80);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🎓</div>
+          <div style="font-weight:600;color:#E65100;">College Drive</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🎓 MSU Baroda campus food drive</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="distribution">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#FCE4EC,#F8BBD0);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🥗</div>
+          <div style="font-weight:600;color:#880E4F;">Salad & Nutrition Drive</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🥗 Nutrition-focused food event</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="community">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E0F7FA,#B2EBF2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">👨‍👩‍👧‍👦</div>
+          <div style="font-weight:600;color:#006064;">Families Served</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">👨‍👩‍👧‍👦 Families receiving food assistance</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="packing">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F9FBE7,#F0F4C3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🥦</div>
+          <div style="font-weight:600;color:#558B2F;">Vegetable Sorting</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🥦 Sorting fresh vegetables for distribution</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="volunteers">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#EFEBE9,#D7CCC8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🏆</div>
+          <div style="font-weight:600;color:#4E342E;">Volunteer Awards</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🏆 Recognizing top volunteers of the month</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="distribution">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8EAF6,#C5CAE9);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🌾</div>
+          <div style="font-weight:600;color:#283593;">Grain Distribution</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🌾 Rice and grain distribution drive</div></div>
+      </div>
+
+      <div class="gallery-item reveal" data-category="community">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFF8E1,#FFECB3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div style="font-size:5rem;">🎉</div>
+          <div style="font-weight:600;color:#F57F17;">Festival Food Event</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">🎉 Festival special food distribution event</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">✕</button>
+  <img src="" alt="Gallery Image" id="lightbox-img"/>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-logo">Food<span>Share</span></div><p class="footer-desc">FoodShare connects food donors with those in need.</p><div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">t</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">li</a></div></div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="donate.html">Donate Food</a></li><li><a href="request.html">Request Food</a></li></ul></div>
+    <div><div class="footer-heading">Get Involved</div><ul class="footer-links"><li><a href="volunteer.html">Volunteer</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><ul class="footer-links" style="line-height:1.9;"><li>📍 123, Food Street, Vadodara</li><li>📞 +91 98765 43210</li><li>✉️ hello@foodshare.in</li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2025 FoodShare.</div><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+<button id="scroll-top">↑</button>
+<script src="js/main.js"></script>
+<script>
+  // Gallery filter
+  document.querySelectorAll('.gallery-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gallery-filter').forEach(b => {
+        b.classList.remove('active','btn-primary');
+        b.classList.add('btn-outline');
+      });
+      btn.classList.add('active','btn-primary');
+      btn.classList.remove('btn-outline');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#gallery-grid .gallery-item').forEach(item => {
+        item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Food — FoodShare</title>
+  <meta name="description" content="Browse food currently available for pickup or delivery through FoodShare. Filter by city, food type, and availability status." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .filter-bar {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      background: #fff; padding: 20px 28px; border-radius: var(--radius);
+      box-shadow: var(--shadow); margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    .filter-bar label { font-size: .85rem; font-weight: 600; color: var(--text-muted); }
+    .filter-bar select, .filter-bar input {
+      padding: 9px 14px; border: 2px solid var(--border);
+      border-radius: var(--radius-sm); font-size: .88rem;
+      font-family: var(--font-main); outline: none;
+      transition: border-color var(--transition);
+    }
+    .filter-bar select:focus, .filter-bar input:focus { border-color: var(--primary); }
+    .food-emoji-img {
+      height: 180px; background: linear-gradient(135deg, var(--bg3), #FFF8E1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>"/>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-logo">Food<span>Share</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">Food<span>Share</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="available.html" class="active">Available Food</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="btn-donate">🍽 Donate Food</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Available Food</span></div>
+  <h1>🍛 Available <span style="color:var(--primary)">Food</span></h1>
+  <p>Browse currently available food donations. Contact us to reserve for your NGO or shelter.</p>
+</div>
+
+<section class="section section-white">
+  <div class="container">
+    <!-- Filter Bar -->
+    <div class="filter-bar reveal">
+      <div>
+        <label for="filter-city">🏙 City</label><br>
+        <select id="filter-city" onchange="filterFood()">
+          <option value="">All Cities</option>
+          <option>Vadodara</option><option>Ahmedabad</option>
+          <option>Surat</option><option>Rajkot</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-type">🍽 Food Type</label><br>
+        <select id="filter-type" onchange="filterFood()">
+          <option value="">All Types</option>
+          <option>Cooked Meals</option><option>Bread & Bakery</option>
+          <option>Rice & Grains</option><option>Fruits & Vegetables</option>
+          <option>Packaged Food</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-status">🟢 Status</label><br>
+        <select id="filter-status" onchange="filterFood()">
+          <option value="">All Status</option>
+          <option>Available</option><option>Reserved</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-search">🔍 Search</label><br>
+        <input type="text" id="filter-search" placeholder="Search food..." oninput="filterFood()" />
+      </div>
+      <div style="align-self:flex-end;">
+        <button class="btn btn-outline" onclick="clearFilters()" style="padding:9px 20px;font-size:.88rem;">Clear Filters</button>
+      </div>
+    </div>
+
+    <!-- Food Cards Grid -->
+    <div class="grid-3" id="food-grid">
+
+      <div class="food-card reveal" data-city="Vadodara" data-type="Cooked Meals" data-status="Available">
+        <div class="food-emoji-img">🍛</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Rice & Curry</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Vadodara</div>
+            <div class="food-meta-item">🍽 Cooked Meals</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 20 Meals</div>
+            <div class="food-meta-item">⏰ Expires: 4 PM</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Ahmedabad" data-type="Bread & Bakery" data-status="Reserved">
+        <div class="food-emoji-img">🍞</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Assorted Bread</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Ahmedabad</div>
+            <div class="food-meta-item">🍞 Bread & Bakery</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 40 Packs</div>
+            <div class="food-meta-item">⏰ Expires: 6 PM</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-orange">🟡 Reserved</span>
+            <button class="btn" style="background:var(--border);color:var(--text-muted);padding:8px 18px;font-size:.8rem;cursor:not-allowed;" disabled>Reserved</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Surat" data-type="Fruits & Vegetables" data-status="Available">
+        <div class="food-emoji-img">🍎</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Mixed Fruits Box</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Surat</div>
+            <div class="food-meta-item">🍎 Fruits</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 15 Boxes</div>
+            <div class="food-meta-item">⏰ Today only</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Vadodara" data-type="Packaged Food" data-status="Available">
+        <div class="food-emoji-img">📦</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Packaged Biscuits & Snacks</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Vadodara</div>
+            <div class="food-meta-item">📦 Packaged Food</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 100 Units</div>
+            <div class="food-meta-item">⏰ 3 days valid</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Rajkot" data-type="Cooked Meals" data-status="Available">
+        <div class="food-emoji-img">🍜</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Dal & Roti Thali</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Rajkot</div>
+            <div class="food-meta-item">🍽 Cooked Meals</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 30 Thalis</div>
+            <div class="food-meta-item">⏰ Expires: 7 PM</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Surat" data-type="Rice & Grains" data-status="Reserved">
+        <div class="food-emoji-img">🌾</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Raw Rice (Basmati)</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Surat</div>
+            <div class="food-meta-item">🌾 Rice & Grains</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 25 kg Bags</div>
+            <div class="food-meta-item">⏰ 6 months valid</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-orange">🟡 Reserved</span>
+            <button class="btn" style="background:var(--border);color:var(--text-muted);padding:8px 18px;font-size:.8rem;" disabled>Reserved</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Ahmedabad" data-type="Cooked Meals" data-status="Available">
+        <div class="food-emoji-img">🥘</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Sabzi & Chapati</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Ahmedabad</div>
+            <div class="food-meta-item">🍽 Cooked Meals</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 50 Plates</div>
+            <div class="food-meta-item">⏰ Expires: 8 PM</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Vadodara" data-type="Fruits & Vegetables" data-status="Available">
+        <div class="food-emoji-img">🥦</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Fresh Vegetables Basket</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Vadodara</div>
+            <div class="food-meta-item">🥦 Vegetables</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 10 Baskets</div>
+            <div class="food-meta-item">⏰ 2 days valid</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card reveal" data-city="Rajkot" data-type="Bread & Bakery" data-status="Available">
+        <div class="food-emoji-img">🥐</div>
+        <div class="food-card-body">
+          <div class="food-card-title">Bakery Items & Pastries</div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📍 Rajkot</div>
+            <div class="food-meta-item">🍞 Bread & Bakery</div>
+          </div>
+          <div class="food-card-meta">
+            <div class="food-meta-item">📦 60 Pieces</div>
+            <div class="food-meta-item">⏰ Same day</div>
+          </div>
+          <div class="food-card-footer">
+            <span class="badge badge-green">✅ Available</span>
+            <a href="contact.html" class="btn btn-primary" style="padding:8px 18px;font-size:.8rem;">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end food-grid -->
+
+    <div id="no-results" style="display:none;text-align:center;padding:60px 20px;">
+      <div style="font-size:4rem;margin-bottom:16px;">🔍</div>
+      <h3 style="color:var(--text-muted);">No food found matching your filters.</h3>
+      <p style="color:var(--text-muted);margin-top:8px;">Try clearing filters or <a href="donate.html" style="color:var(--primary);font-weight:600;">donate food</a> to increase availability.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container reveal">
+    <h2>Have Extra Food? 🍱</h2>
+    <p>Register your food donation and we'll arrange free pickup from your location.</p>
+    <a href="donate.html" class="btn btn-white">🍽 Donate Food Now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Food<span>Share</span></div>
+      <p class="footer-desc">FoodShare is a community-driven platform connecting food donors with those in need.</p>
+      <div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">t</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">li</a></div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="donate.html">Donate Food</a></li><li><a href="request.html">Request Food</a></li></ul>
+    </div>
+    <div>
+      <div class="footer-heading">Get Involved</div>
+      <ul class="footer-links"><li><a href="volunteer.html">Volunteer</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links" style="line-height:1.9;"><li>📍 123, Food Street, Vadodara</li><li>📞 +91 98765 43210</li><li>✉️ hello@foodshare.in</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div>© 2025 FoodShare.</div><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+<button id="scroll-top">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+  function filterFood() {
+    const city   = document.getElementById('filter-city').value;
+    const type   = document.getElementById('filter-type').value;
+    const status = document.getElementById('filter-status').value;
+    const search = document.getElementById('filter-search').value.toLowerCase();
+    const cards  = document.querySelectorAll('#food-grid .food-card');
+    let   visible = 0;
+    cards.forEach(card => {
+      const cCity   = card.dataset.city   || '';
+      const cType   = card.dataset.type   || '';
+      const cStatus = card.dataset.status || '';
+      const cTitle  = card.querySelector('.food-card-title')?.textContent.toLowerCase() || '';
+      const match =
+        (!city   || cCity   === city)   &&
+        (!type   || cType   === type)   &&
+        (!status || cStatus === status) &&
+        (!search || cTitle.includes(search));
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('no-results').style.display = visible ? 'none' : 'block';
+  }
+  function clearFilters() {
+    ['filter-city','filter-type','filter-status'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('filter-search').value = '';
+    filterFood();
+  }
+</script>
+</body>
+</html>

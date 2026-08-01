@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Food — FoodShare</title>
+  <meta name="description" content="NGOs and shelters can request food through FoodShare's simple online form. We connect you with available donations in your area." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>"/>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-logo">Food<span>Share</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">Food<span>Share</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="available.html">Available Food</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="btn-donate">🍽 Donate Food</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Request Food</span></div>
+  <h1>📦 Request <span style="color:var(--primary)">Food</span></h1>
+  <p>NGOs, shelters, orphanages, and individuals in need can request food through our platform.</p>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="form-section reveal">
+      <div style="text-align:center;margin-bottom:32px;">
+        <div class="section-tag" style="margin:0 auto 12px;">📦 Request Form</div>
+        <h2 class="section-title" style="font-size:1.8rem;">Submit a <span>Food Request</span></h2>
+        <p style="color:var(--text-muted);font-size:.9rem;">Fill in your requirements and we'll try to fulfil them from our available donations.</p>
+      </div>
+
+      <form class="validated-form" id="request-form">
+        <div class="form-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="org-name">Organization Name *</label>
+              <input type="text" id="org-name" placeholder="e.g. Bal Kalyan NGO" required />
+              <div class="form-error">Organization name is required.</div>
+            </div>
+            <div class="form-group">
+              <label for="contact-person">Contact Person *</label>
+              <input type="text" id="contact-person" placeholder="Full name of contact person" required />
+              <div class="form-error">Contact person name is required.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="req-phone">Phone Number *</label>
+              <input type="tel" id="req-phone" placeholder="+91 98765 43210" required />
+              <div class="form-error">Enter a valid phone number.</div>
+            </div>
+            <div class="form-group">
+              <label for="req-email">Email Address *</label>
+              <input type="email" id="req-email" placeholder="contact@ngo.org" required />
+              <div class="form-error">Enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="org-address">Organization Address *</label>
+            <input type="text" id="org-address" placeholder="Full address with city and pincode" required />
+            <div class="form-error">Address is required.</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="num-people">Number of People to Feed *</label>
+              <input type="number" id="num-people" placeholder="e.g. 50" min="1" required />
+              <div class="form-error">Please enter the number of people.</div>
+            </div>
+            <div class="form-group">
+              <label for="urgency">Urgency Level *</label>
+              <select id="urgency" required>
+                <option value="">Select urgency</option>
+                <option>🔴 High — Needed today</option>
+                <option>🟡 Medium — Within 1–2 days</option>
+                <option>🟢 Low — Within the week</option>
+              </select>
+              <div class="form-error">Please select urgency level.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="food-required">Food Required *</label>
+            <textarea id="food-required" placeholder="Describe the type of food needed, any dietary restrictions (vegetarian/non-vegetarian), and any allergen concerns..." required></textarea>
+            <div class="form-error">Please describe the food required.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="req-notes">Additional Notes</label>
+            <textarea id="req-notes" placeholder="Any special requirements, preferred delivery time, or other relevant information..."></textarea>
+          </div>
+
+          <div style="text-align:center;margin-top:8px;">
+            <button type="submit" class="btn btn-secondary" style="padding:14px 48px;font-size:1rem;">
+              📦 Submit Request
+            </button>
+          </div>
+        </div>
+
+        <div class="form-success-msg">
+          <div style="font-size:4rem;margin-bottom:16px;">✅</div>
+          <h3 style="font-size:1.5rem;margin-bottom:8px;color:var(--primary)">Request Submitted!</h3>
+          <p style="color:var(--text-muted);">We've received your food request. Our team will reach out to confirm availability and arrange delivery as soon as possible.</p>
+          <a href="available.html" class="btn btn-primary" style="margin-top:20px;display:inline-flex;">View Available Food →</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- What types are accepted -->
+<section class="section section-white">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">ℹ️ Information</div>
+      <h2 class="section-title">Who Can <span>Request?</span></h2>
+    </div>
+    <div class="grid-3" style="margin-top:32px;">
+      <div class="card reveal" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">🏠</div>
+        <div style="font-weight:700;margin-bottom:6px;">Orphanages & Shelters</div>
+        <div style="font-size:.85rem;color:var(--text-muted);">Children's homes, women's shelters, and old-age homes</div>
+      </div>
+      <div class="card reveal" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">🤝</div>
+        <div style="font-weight:700;margin-bottom:6px;">NGOs & Trusts</div>
+        <div style="font-size:.85rem;color:var(--text-muted);">Registered non-profit organizations serving underprivileged communities</div>
+      </div>
+      <div class="card reveal" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">👨‍👩‍👧‍👦</div>
+        <div style="font-weight:700;margin-bottom:6px;">Families in Need</div>
+        <div style="font-size:.85rem;color:var(--text-muted);">Individuals and families facing food insecurity can also request assistance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Food<span>Share</span></div>
+      <p class="footer-desc">FoodShare is a community-driven platform connecting food donors with those in need.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a><a href="#" class="social-btn">t</a>
+        <a href="#" class="social-btn">in</a><a href="#" class="social-btn">li</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="donate.html">Donate Food</a></li><li><a href="request.html">Request Food</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Get Involved</div>
+      <ul class="footer-links">
+        <li><a href="volunteer.html">Volunteer</a></li><li><a href="gallery.html">Gallery</a></li>
+        <li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links" style="line-height:1.9;">
+        <li>📍 123, Food Street, Vadodara, Gujarat</li>
+        <li>📞 +91 98765 43210</li>
+        <li>✉️ hello@foodshare.in</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 FoodShare. All rights reserved.</div>
+    <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+<button id="scroll-top">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>
